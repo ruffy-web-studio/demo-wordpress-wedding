@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverAfter Weddings — Wedding Planner &amp; Designer</title>
+<meta name="description" content="EverAfter Weddings plans romantic, unforgettable weddings — full planning, design, venues and day-of coordination.">
+<meta property="og:title" content="EverAfter Weddings — Wedding Planner & Designer">
+<meta property="og:description" content="EverAfter Weddings plans romantic, unforgettable weddings — full planning, design, venues and day-of coordination.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://picsum.photos/seed/wedding-og/1200/630">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blush:#f9e8e4;--rose:#c97b7b;--rose-d:#a85d5d;--gold:#c9a24b;--gold-l:#e9d8a6;--ink:#3d2c2c;--muted:#8a6f6f;--card:#fffdfb}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fffaf8;line-height:1.7}
+.demo-badge{position:fixed;top:14px;right:14px;z-index:100;background:#3d2c2c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:'Segoe UI',sans-serif}
+.demo-badge span{color:var(--gold-l)}
+.topbar{text-align:center;font-family:'Segoe UI',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;background:var(--blush);color:var(--rose-d);padding:10px 16px}
+header{max-width:1100px;margin:0 auto;padding:26px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--gold);font-style:italic}
+.logo small{display:block;font-family:'Segoe UI',sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+header nav a{font-family:'Segoe UI',sans-serif;color:var(--ink);text-decoration:none;font-weight:600;margin-left:24px;font-size:15px}
+header nav a:hover{color:var(--rose)}
+.hero{max-width:1100px;margin:0 auto;padding:30px 20px 70px;text-align:center}
+.hero .frame{border:1px solid var(--gold-l);outline:1px solid var(--gold-l);outline-offset:10px;border-radius:4px;background:linear-gradient(rgba(253,243,239,.86),rgba(249,232,228,.86)),url("https://picsum.photos/seed/wedding-hero/1200/700") center/cover,linear-gradient(160deg,#fdf3ef,#f9e8e4 55%,#f3d9c8);padding:64px 28px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.1;font-weight:400;font-style:italic}
+.hero h1 b{font-style:normal;color:var(--rose-d)}
+.hero p{max-width:560px;margin:20px auto 28px;color:var(--muted);font-size:18px}
+.btn{display:inline-block;background:var(--rose);color:#fff;font-family:'Segoe UI',sans-serif;font-weight:700;padding:14px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:15px;letter-spacing:.03em}
+.btn:hover{background:var(--rose-d)}
+.btn-gold{background:transparent;color:var(--gold);border:1.5px solid var(--gold);margin-left:12px}
+.btn-gold:hover{background:var(--gold);color:#fff}
+section{max-width:1100px;margin:0 auto;padding:64px 20px}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 40px}
+.sec-head .eyebrow{font-family:'Segoe UI',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:400;margin:10px 0}
+.sec-head h2 i{color:var(--rose-d)}
+.sec-head p{color:var(--muted)}
+.divider{width:80px;height:2px;background:var(--gold);margin:18px auto 0;position:relative}
+.divider::after{content:"";position:absolute;left:34px;top:-4px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.plan{background:var(--card);border:1px solid #f0dcd4;border-radius:6px;padding:36px 30px;text-align:center;position:relative}
+.plan.featured{border:2px solid var(--gold);box-shadow:0 16px 40px rgba(201,162,75,.18);transform:translateY(-8px)}
+.plan .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-family:'Segoe UI',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:24px;font-weight:400}
+.plan .price{font-size:42px;color:var(--rose-d);margin:14px 0 4px}
+.plan .price small{font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;margin:20px 0 26px;text-align:left}
+.plan li{padding:9px 0;border-bottom:1px solid #f5e6df;color:var(--muted)}
+.plan li::before{content:"\2713  ";color:var(--gold);font-weight:700}
+.plan .btn{width:100%}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.fbtn{border:1.5px solid var(--gold-l);background:#fff;padding:9px 22px;border-radius:999px;cursor:pointer;font-family:'Segoe UI',sans-serif;font-weight:600;font-size:14px;color:var(--ink)}
+.fbtn.active{background:var(--rose);border-color:var(--rose);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.wed-card{border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.08);background:#fff}
+.wed-card .art{height:200px;display:flex;align-items:flex-end;padding:18px;color:#fff;background-size:cover!important;background-position:center}
+.wed-card .art h3{font-size:22px;font-weight:400;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.wed-card .info{padding:18px 20px}
+.wed-card p{color:var(--muted);font-size:15px}
+.wed-card .meta{font-family:'Segoe UI',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:8px}
+.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--gold-l)}
+.step{position:relative;padding:0 0 34px 22px}
+.step::before{content:"";position:absolute;left:-34px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.step h3{font-size:21px;font-weight:400}
+.step h3 span{color:var(--rose-d);font-style:italic}
+.step p{color:var(--muted);font-size:15px}
+.step .when{font-family:'Segoe UI',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.testi{background:var(--card);border:1px solid #f0dcd4;border-radius:6px;padding:28px}
+.testi .stars{color:var(--gold);letter-spacing:.2em;font-size:18px}
+.testi p{font-style:italic;margin:12px 0}
+.testi strong{font-family:'Segoe UI',sans-serif;font-size:14px}
+form.enquiry{background:linear-gradient(160deg,#fdf3ef,#f9e8e4);border:1px solid var(--gold-l);border-radius:6px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form.enquiry h2{grid-column:1/-1;font-size:30px;font-weight:400;text-align:center}
+form.enquiry p.sub{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:-10px}
+form.enquiry .full{grid-column:1/-1}
+label{font-family:'Segoe UI',sans-serif;font-weight:600;font-size:13px;display:block;margin-bottom:6px;letter-spacing:.03em}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #e8cfc4;border-radius:8px;font-size:15px;font-family:Georgia,serif;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.submit{background:var(--rose);color:#fff;font-family:'Segoe UI',sans-serif;font-weight:700;padding:15px;border:0;border-radius:999px;cursor:pointer;font-size:16px;grid-column:1/-1}
+.submit:hover{background:var(--rose-d)}
+.success{display:none;background:#dcfce7;color:#166534;border-radius:10px;padding:16px;font-weight:700;font-family:'Segoe UI',sans-serif;grid-column:1/-1}
+footer{background:#3d2c2c;color:#f3e3dc;padding:44px 20px;text-align:center}
+footer .logo{color:#fff}
+footer p{font-size:14px;opacity:.85;margin-top:8px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.svc{background:var(--card);border:1px solid #f0dcd4;border-radius:6px;padding:28px;text-align:center}
+.svc h3{font-size:21px;font-weight:400;margin:10px 0 6px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .num{font-family:'Segoe UI',sans-serif;color:var(--gold);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.video-wrap{max-width:860px;margin:0 auto;text-align:center}
+.video-wrap video{width:100%;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.15);border:1px solid var(--gold-l)}
+.video-wrap p{color:var(--muted);margin-top:14px}
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:200;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media(max-width:720px){form.enquiry{grid-template-columns:1fr}form.enquiry .full{grid-column:auto}.plan.featured{transform:none}header nav a{margin-left:14px}}
+
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.post{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);text-align:left}
+.post img{width:100%;height:180px;object-fit:cover;display:block}
+.post .body{padding:22px}
+.post .date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c97b7b;font-weight:700}
+.post h3{font-size:20px;margin:8px 0}
+.post p{color:#8a6f6f;font-size:15px}
+.post details{margin-top:12px;font-size:15px;color:#8a6f6f}
+.post summary{cursor:pointer;font-weight:700;color:#c97b7b}
+.incl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;text-align:left}
+.incl{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.06);border-top:3px solid #c97b7b}
+.incl h3{font-size:17px;margin-bottom:6px}
+.incl h3::before{content:"✓ ";color:#c97b7b}
+.incl p{color:#8a6f6f;font-size:14px}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 6px}
+.share-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;font-family:'Segoe UI',Arial,sans-serif}
+.share-fb{background:#1877F2}.share-x{background:#111}.share-wa{background:#25D366}.share-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.map-wrap{margin-top:28px}
+.map-wrap iframe{width:100%;height:320px;border:0;border-radius:12px;display:block}
+.news-strip{max-width:1100px;margin:0 auto 40px;padding:36px 20px;background:linear-gradient(160deg,#c97b7b,#a85d5d);border-radius:14px;text-align:center;color:#fff}
+.news-strip h3{font-size:26px;margin-bottom:8px}
+.news-strip p{opacity:.92;margin-bottom:18px}
+.news-strip form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.news-strip input{padding:12px 16px;border:0;border-radius:999px;min-width:260px;font-size:15px;font-family:inherit}
+.news-strip button{background:#3d2c2c;color:#3d2c2cTXT;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer;font-size:15px;font-family:inherit}
+.news-ok{display:none;margin-top:14px;font-weight:700;background:rgba(255,255,255,.18);border-radius:10px;padding:12px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.shop-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);text-align:left}
+.shop-item img{width:100%;height:170px;object-fit:cover;display:block}
+.shop-item .body{padding:20px}
+.shop-item h3{font-size:20px;margin-bottom:6px}
+.shop-item p{color:#8a6f6f;font-size:15px}
+.shop-item .price{font-size:20px;font-weight:700;color:#c97b7b;margin:8px 0 12px}
+.cart-bar{margin-top:24px;background:#fff;border:2px dashed #c97b7b;border-radius:12px;padding:18px;text-align:center;font-size:16px}
+</style>
+</head>
+<body>
+<div class="demo-badge">Demo Website <span>• EverAfter</span></div>
+<div class="topbar">Now Booking Weddings For 2027 &amp; 2028</div>
+<header>
+  <div class="logo">Ever<span>After</span><small>Weddings</small></div>
+  <nav><a href="#packages">Packages</a><a href="#gallery">Real Weddings</a><a href="#timeline">Planning</a><a href="#enquire">Enquire</a></nav>
+</header>
+
+<div class="hero">
+  <div class="frame">
+    <p style="font-family:'Segoe UI',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)">Wedding Planning &amp; Design</p>
+    <h1>Your Love Story,<br><b>Beautifully Planned.</b></h1>
+    <p>From the first venue visit to the last dance, we design weddings that feel like you — romantic, effortless and unforgettable.</p>
+    <a class="btn" href="#enquire">Check Your Date</a>
+    <a class="btn btn-gold" href="#gallery">See Real Weddings</a>
+  </div>
+</div>
+
+<section id="services">
+  <div class="sec-head"><span class="eyebrow">What We Do</span><h2><i>Our Services</i></h2><p>Everything you need for a beautiful wedding day — handled by one caring team.</p><div class="divider"></div></div>
+  <div class="services-grid">
+    <div class="svc"><div class="num">Service 01</div><h3>Full Wedding Planning</h3><p>Start-to-finish planning, from the first idea to the last dance.</p></div>
+    <div class="svc"><div class="num">Service 02</div><h3>Day-Of Coordination</h3><p>A calm, experienced team running your day so you can simply enjoy it.</p></div>
+    <div class="svc"><div class="num">Service 03</div><h3>Venue Finding</h3><p>We shortlist venues that fit your style, size and budget — then visit them with you.</p></div>
+    <div class="svc"><div class="num">Service 04</div><h3>Design &amp; Styling</h3><p>Colour palettes, florals, tables and signage, designed around your story.</p></div>
+    <div class="svc"><div class="num">Service 05</div><h3>Vendor Management</h3><p>Photographers, caterers, music and more — booked, briefed and coordinated.</p></div>
+    <div class="svc"><div class="num">Service 06</div><h3>Guest Experience</h3><p>Invitations, seating, transport and little touches your guests will remember.</p></div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="sec-head"><span class="eyebrow">Packages</span><h2>Choose How Much <i>We Take Care Of</i></h2><p>Every package includes a dedicated planner, vendor coordination and a calm, organised lead-up to the day.</p><div class="divider"></div></div>
+  <div class="plans">
+    <div class="plan"><h3>Day-Of Coordination</h3><div class="price">$1,200</div><small>Perfect if you have planned it all</small><ul><li>Final month planning &amp; timeline</li><li>Vendor confirmation &amp; rehearsal</li><li>On-the-day coordination team</li><li>Emergency kit &amp; problem solving</li></ul><a class="btn" href="#enquire">Enquire</a></div>
+    <div class="plan featured"><div class="ribbon">Most Loved</div><h3>Full Planning</h3><div class="price">$4,800</div><small>Our signature, start-to-finish service</small><ul><li>Everything in Day-Of, plus:</li><li>Venue search &amp; vendor booking</li><li>Design, styling &amp; flowers</li><li>Budget management &amp; guest list help</li><li>Unlimited planner support</li></ul><a class="btn" href="#enquire">Enquire</a></div>
+    <div class="plan"><h3>Design &amp; Styling</h3><div class="price">$2,600</div><small>For couples who love the look</small><ul><li>Colour palette &amp; mood boards</li><li>Table styling, florals &amp; signage</li><li>Ceremony &amp; reception design</li><li>Setup and pack-down on the day</li></ul><a class="btn" href="#enquire">Enquire</a></div>
+  </div>
+</section>
+
+<section id="gallery" style="background:#fff;border-radius:8px">
+  <div class="sec-head"><span class="eyebrow">Real Weddings</span><h2>Moments We <i>Will Never Forget</i></h2><p>A few favourite celebrations from the last two seasons. Filter by style to find your inspiration.</p><div class="divider"></div></div>
+  <div class="filters">
+    <button class="fbtn active" data-filter="all">All Weddings</button>
+    <button class="fbtn" data-filter="garden">Garden</button>
+    <button class="fbtn" data-filter="ballroom">Ballroom</button>
+    <button class="fbtn" data-filter="beach">Beach</button>
+  </div>
+  <div class="gallery" id="gallery-grid">
+    <div class="wed-card" data-type="garden"><div class="art" style="background:url('https://picsum.photos/seed/wedding-garden-1/800/600') center/cover,linear-gradient(160deg,#a7c796,#5b8c5a)"><h3>Sophia &amp; James</h3></div><div class="info"><p>A rose-filled garden ceremony under old oak trees, with string lights and a family-style dinner.</p><div class="meta">Garden • 120 Guests • June</div></div></div>
+    <div class="wed-card" data-type="ballroom"><div class="art" style="background:url('https://picsum.photos/seed/wedding-ballroom-1/800/600') center/cover,linear-gradient(160deg,#d4af7a,#8c6a2f)"><h3>Amelia &amp; Daniel</h3></div><div class="info"><p>Black-tie ballroom glamour — gold candelabras, a live string quartet and a midnight sparkler exit.</p><div class="meta">Ballroom • 220 Guests • October</div></div></div>
+    <div class="wed-card" data-type="beach"><div class="art" style="background:url('https://picsum.photos/seed/wedding-beach-1/800/600') center/cover,linear-gradient(160deg,#7dd3d8,#2a7f8f)"><h3>Lily &amp; Noah</h3></div><div class="info"><p>Barefoot beach vows at sunset, followed by a bonfire, seafood feast and dancing in the sand.</p><div class="meta">Beach • 80 Guests • August</div></div></div>
+    <div class="wed-card" data-type="garden"><div class="art" style="background:url('https://picsum.photos/seed/wedding-garden-2/800/600') center/cover,linear-gradient(160deg,#e8b4b8,#b76e79)"><h3>Chloe &amp; Oliver</h3></div><div class="info"><p>A blush-and-cream garden party with peonies everywhere and a dessert table guests still talk about.</p><div class="meta">Garden • 150 Guests • May</div></div></div>
+    <div class="wed-card" data-type="ballroom"><div class="art" style="background:url('https://picsum.photos/seed/wedding-ballroom-2/800/600') center/cover,linear-gradient(160deg,#b8a9c9,#6d5a8c)"><h3>Grace &amp; Henry</h3></div><div class="info"><p>Classic elegance in a historic hotel — ivory roses, candlelight and a first dance under a chandelier.</p><div class="meta">Ballroom • 180 Guests • December</div></div></div>
+    <div class="wed-card" data-type="beach"><div class="art" style="background:url('https://picsum.photos/seed/wedding-beach-2/800/600') center/cover,linear-gradient(160deg,#f6c177,#e08e45)"><h3>Mia &amp; Ethan</h3></div><div class="info"><p>A golden-hour coastal wedding with driftwood arches, linen drapes and a seafood long-table dinner.</p><div class="meta">Beach • 95 Guests • September</div></div></div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="video-wrap">
+    <div class="sec-head"><span class="eyebrow">Watch The Film</span><h2>A Wedding <i>We Planned</i></h2><p>Press play to see a real wedding ceremony come to life — the vows, the first kiss and the celebration that followed.</p><div class="divider"></div></div>
+    <video controls preload="metadata" poster="https://picsum.photos/seed/wedding-video/800/450">
+      <source src="https://videos.pexels.com/video-files/5589954/5589954-hd_1920_1080_25fps.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <p>Video: a wedding ceremony filmed by Pexels — shown here so you can picture your own big day with EverAfter.</p>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="sec-head"><span class="eyebrow">How It Works</span><h2>Your Planning <i>Timeline</i></h2><p>Twelve months, five calm steps. This is how we take you from "we're engaged!" to "we're married!"</p><div class="divider"></div></div>
+  <div class="timeline">
+    <div class="step"><div class="when">12–9 Months Before</div><h3><span>01.</span> Dream &amp; Discover</h3><p>We meet over coffee, hear your story, set the budget and shortlist venues and dates together.</p></div>
+    <div class="step"><div class="when">9–6 Months Before</div><h3><span>02.</span> Design &amp; Book</h3><p>Your palette, flowers and styling come to life, and we book your photographer, caterer and music.</p></div>
+    <div class="step"><div class="when">6–3 Months Before</div><h3><span>03.</span> Details &amp; Tastings</h3><p>Menu tastings, dress fittings, invitations and the guest list — all checked off, one by one.</p></div>
+    <div class="step"><div class="when">1 Month Before</div><h3><span>04.</span> Final Polish</h3><p>We confirm every vendor, build the minute-by-minute timeline and run the rehearsal.</p></div>
+    <div class="step"><div class="when">The Big Day</div><h3><span>05.</span> Relax &amp; Celebrate</h3><p>You enjoy every moment. We handle everything behind the scenes — you will not even notice us.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Kind Words</span><h2>What Couples <i>Say</i></h2><div class="divider"></div></div>
+  <div class="testis">
+    <div class="testi"><div class="stars">★★★★★</div><p>"EverAfter made our wedding feel like a dream we did not have to worry about. Every detail was perfect."</p><strong>— Sophia &amp; James, Garden Wedding</strong></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Our planner was calm, organised and kind from day one. We actually enjoyed planning — that says everything."</p><strong>— Amelia &amp; Daniel, Ballroom Wedding</strong></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Guests are still talking about our beach wedding a year later. Worth every penny, a hundred times over."</p><strong>— Lily &amp; Noah, Beach Wedding</strong></div>
+  </div>
+</section>
+
+<section id="blog">
+<div class="sec-head"><span class="eyebrow">From The Blog</span><h2>Wedding <i>Notes &amp; Ideas</i></h2><p>Helpful reading while you plan — new posts every month.</p><div class="divider"></div></div><div class="blog-grid">
+<article class="post">
+<img src="https://picsum.photos/seed/wedding-blog-1/800/600" alt="5 Questions To Ask Your Wedding Venue Before You Book" loading="lazy">
+<div class="body"><div class="date">12 Dec 2026</div><h3>5 Questions To Ask Your Wedding Venue Before You Book</h3><p>The venue sets the tone for everything — so ask the right questions before you sign anything.</p>
+<details><summary>Read more</summary><p>Ask about exclusive use, curfew times, corkage, wet-weather plans and what is included in the hire fee. The answers tell you whether the venue truly fits your day — or will surprise you with extras later. We ask all of this for our couples before we ever shortlist a venue.</p></details></div>
+</article>
+<article class="post">
+<img src="https://picsum.photos/seed/wedding-blog-2/800/600" alt="Garden vs Ballroom: How To Pick Your Wedding Style" loading="lazy">
+<div class="body"><div class="date">28 Nov 2026</div><h3>Garden vs Ballroom: How To Pick Your Wedding Style</h3><p>Two beautiful styles, two very different days. Here is how to choose the one that feels like you.</p>
+<details><summary>Read more</summary><p>A garden wedding is relaxed, light and outdoorsy — but needs a wet-weather plan. A ballroom is grand, candlelit and weather-proof, but more formal. Think about your guest list, your budget and the photos you dream of, then pick the style that matches all three.</p></details></div>
+</article>
+<article class="post">
+<img src="https://picsum.photos/seed/wedding-blog-3/800/600" alt="Our Favourite First-Dance Songs For 2027" loading="lazy">
+<div class="body"><div class="date">15 Nov 2026</div><h3>Our Favourite First-Dance Songs For 2027</h3><p>Slow classics, modern love songs and a few surprises — songs our couples actually danced to this year.</p>
+<details><summary>Read more</summary><p>From Ed Sheeran to old Bollywood romance, the best first dance is the song that means something to you both. Pick a song with a story, keep it under three minutes, and practise the first thirty seconds — that is the part everyone remembers.</p></details></div>
+</article>
+</div>
+</section>
+
+<section id="included">
+<div class="sec-head"><span class="eyebrow">Your Website, Complete</span><h2>What's Included In Your Website</h2><p>Every website we build comes with all of this included — and this demo page already shows it working.</p><div class="divider"></div></div><div class="incl-grid">
+<div class="incl"><h3>Fully Responsive Design</h3><p>Looks perfect on phones, tablets and desktops — try resizing this page.</p></div>
+<div class="incl"><h3>Blog Integration</h3><p>A built-in blog with real posts — see the blog section on this page.</p></div>
+<div class="incl"><h3>Social Media Sharing</h3><p>One-tap share buttons for Facebook, X, WhatsApp and Instagram — try them below.</p></div>
+<div class="incl"><h3>Google Maps Integration</h3><p>An embedded map so customers can find the business — see it below.</p></div>
+<div class="incl"><h3>Custom Contact Form</h3><p>Send an enquiry with the form below and get a reply within one working day — with an instant on-screen confirmation.</p></div>
+<div class="incl"><h3>Online Booking & E-Commerce</h3><p>Order wedding favours in our little shop below — a working demo of the online shop your own website can have.</p></div>
+<div class="incl"><h3>Free SEO</h3><p>Title, meta description and Open Graph tags are already set on this page, so Google and social media show it properly.</p></div>
+<div class="incl"><h3>Speed Optimization</h3><p>Lightweight code and optimised images, so pages load fast on any connection.</p></div>
+<div class="incl"><h3>User-Friendly Admin Panel</h3><p>Update text, photos and prices yourself from a simple dashboard — no coding needed.</p></div>
+<div class="incl"><h3>Theme Customization</h3><p>Colours, fonts and layout matched to your brand.</p></div>
+<div class="incl"><h3>24/7 Support</h3><p>Help whenever you need it, day or night.</p></div>
+<div class="incl"><h3>Newsletter & Opt-In</h3><p>A newsletter signup form is on this page — join the list below.</p></div>
+<div class="incl"><h3>Aesthetic Professional Layout</h3><p>A modern, clean design that makes your business look its best.</p></div>
+</div>
+<p style="text-align:center;margin:28px 0 0;font-weight:700">Share this page:</p>
+<div class="share-row">
+<a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fruffy-web-studio.github.io%2Fruffy-web-studio-website%2Fdemo-wordpress-wedding.html" target="_blank" rel="noopener">Facebook</a>
+<a class="share-btn share-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fruffy-web-studio.github.io%2Fruffy-web-studio-website%2Fdemo-wordpress-wedding.html&text=EverAfter%20Weddings%20%E2%80%94%20Wedding%20Planner%20%26%20Designer" target="_blank" rel="noopener">X</a>
+<a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Check%20out%20this%20demo%20website%3A%20https%3A%2F%2Fruffy-web-studio.github.io%2Fruffy-web-studio-website%2Fdemo-wordpress-wedding.html" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-btn share-ig" href="https://www.instagram.com/ruffy_web_studio/" target="_blank" rel="noopener">Instagram</a>
+</div>
+<p style="text-align:center;color:MUTED;font-size:14px">The buttons above open each network's share dialog for this demo page. Instagram opens our studio profile, as Instagram has no web share dialog.</p>
+<div class="map-wrap">
+<h3 style="text-align:center;margin-bottom:12px">Find Us On The Map</h3>
+<iframe src="https://maps.google.com/maps?q=The%20Ritz%20London&output=embed" loading="lazy" title="Map — The Ritz, London — one of the wedding venues we work with" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<p style="text-align:center;color:MUTED;font-size:14px;margin-top:10px">The Ritz, London — one of the wedding venues we work with</p>
+</div>
+</section>
+
+
+<section id="shop">
+  <div class="sec-head"><span class="eyebrow">Wedding Favours Shop</span><h2>Thank Your Guests <i>With Something Sweet</i></h2><p>Order keepsakes for your guests — add them to your cart below. This shop is a working demo of the e-commerce your own website can have.</p><div class="divider"></div></div>
+  <div class="shop-grid">
+    <div class="shop-item"><img src="https://picsum.photos/seed/wedding-shop-1/800/600" alt="Personalised candle wedding favour" loading="lazy"><div class="body"><h3>Personalised Candle</h3><p>A hand-poured candle with your names and wedding date.</p><p class="price">$12</p><button class="btn" onclick="addToCart(12,this)">Add to Cart</button></div></div>
+    <div class="shop-item"><img src="https://picsum.photos/seed/wedding-shop-2/800/600" alt="Mini champagne bottle wedding favour" loading="lazy"><div class="body"><h3>Mini Champagne Bottle</h3><p>A pocket-sized bottle of bubbly for every guest to toast with.</p><p class="price">$18</p><button class="btn" onclick="addToCart(18,this)">Add to Cart</button></div></div>
+    <div class="shop-item"><img src="https://picsum.photos/seed/wedding-shop-3/800/600" alt="Guest gift box wedding favour" loading="lazy"><div class="body"><h3>Guest Gift Box</h3><p>Sweets, tea and a thank-you note in a keepsake box.</p><p class="price">$25</p><button class="btn" onclick="addToCart(25,this)">Add to Cart</button></div></div>
+  </div>
+  <div class="cart-bar">Your cart: <b id="cartCount">0</b> item(s) &nbsp;·&nbsp; Total: <b id="cartTotal">$0</b> &nbsp;·&nbsp; Checkout is a demo — no payment is taken.</div>
+</section>
+
+<section id="enquire">
+  <form class="enquiry" id="enquiry-form">
+    <h2>Enquire About Your Date</h2>
+    <p class="sub">Tell us a little about your celebration — we reply within one working day.</p>
+    <div><label for="name">Your Names</label><input id="name" required placeholder="e.g. Sophia & James"></div>
+    <div><label for="email">Email</label><input type="email" id="email" required placeholder="you@example.com"></div>
+    <div><label for="wdate">Wedding Date</label><input type="date" id="wdate" required></div>
+    <div><label for="guests">Estimated Guests</label><select id="guests"><option>Under 50</option><option>50–100</option><option>100–200</option><option>200+</option></select></div>
+    <div><label for="style">Wedding Style</label><select id="style"><option>Garden</option><option>Ballroom</option><option>Beach</option><option>Not sure yet</option></select></div>
+    <div><label for="package">Package Interest</label><select id="package"><option>Full Planning</option><option>Day-Of Coordination</option><option>Design &amp; Styling</option><option>Not sure yet</option></select></div>
+    <div class="full"><label for="story">Your Story (optional)</label><textarea id="story" rows="3" placeholder="How did you meet? What kind of day are you dreaming of?"></textarea></div>
+    <div class="success" id="enquiry-success"></div>
+    <button class="submit" type="submit">Send Enquiry</button>
+  </form>
+</section>
+
+<section class="news-strip"><div class="news-inner">
+<h3>Wedding Tips In Your Inbox</h3>
+<p>One short email a month — venue ideas, seasonal trends and real-wedding inspiration.</p>
+<form onsubmit="return subscribeNews(event)">
+<input type="email" id="newsEmail2" required placeholder="Your email address">
+<button type="submit">Subscribe</button>
+</form>
+<div class="news-ok" id="newsOk"></div>
+</div></section>
+
+<footer>
+  <div class="logo">Ever<span>After</span></div>
+  <p>Wedding Planning &amp; Design • hello@everafter.demo • (555) 014-7788</p>
+  <p style="margin-top:14px;font-family:'Segoe UI',sans-serif;font-size:13px;letter-spacing:.04em"><a href="https://www.fiverr.com/ruffy_web_studi/build-a-fast-mobile-friendly-business-website" target="_blank" rel="noopener" style="color:#e9d8a6">Hire Me on Fiverr</a> &nbsp;·&nbsp; <a href="mailto:ruffy18121618@gmail.com" style="color:#e9d8a6">ruffy18121618@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/ruffy_web_studio" target="_blank" rel="noopener" style="color:#e9d8a6">@ruffy_web_studio</a> &nbsp;·&nbsp; <a href="https://wa.me/923053702871" target="_blank" rel="noopener" style="color:#e9d8a6">WhatsApp</a></p>
+  <p><a href="https://ruffy-web-studio.github.io/ruffy-web-studio-website/" style="color:#e9d8a6">Demo Website By Ruffy Web Studio</a> — this is a sample design, not a real business.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923053702871?text=Hello%2C%20I%20saw%20the%20EverAfter%20Weddings%20demo%20website%20and%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script>
+document.querySelectorAll('.fbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.wed-card').forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.type===f)?'':'none';
+    });
+  });
+});
+document.getElementById('enquiry-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var names=document.getElementById('name').value;
+  var date=document.getElementById('wdate').value;
+  var style=document.getElementById('style').value;
+  var pkg=document.getElementById('package').value;
+  var box=document.getElementById('enquiry-success');
+  box.textContent='Thank you, '+names+'! Your enquiry for a '+style.toLowerCase()+' wedding ('+pkg+') on '+date+' has been received. We will be in touch within one working day.';
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+});
+function subscribeNews(e){e.preventDefault();var box=document.getElementById('newsOk');box.style.display='block';box.textContent='Thank you! You are on the list — watch your inbox for our next update.';e.target.reset();return false;}
+var cartCount=0,cartTotal=0;function addToCart(price,btn){cartCount++;cartTotal+=price;document.getElementById('cartCount').textContent=cartCount;document.getElementById('cartTotal').textContent='$'+cartTotal;btn.textContent='Added ✓';btn.disabled=true;}
+</script>
+</body>
+</html>
